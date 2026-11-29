@@ -1,10 +1,10 @@
 {
- "updated_at": "2026-11-29T23:51:01+09:00",
+ "updated_at": "2026-11-30T00:00:06+09:00",
  "source": "pc",
  "summary": {
-  "done_today": 4,
-  "working": 1,
-  "idle": 13
+  "done_today": 0,
+  "working": 0,
+  "idle": 14
  },
  "cast": [
   {
@@ -12,9 +12,9 @@
    "name": "클로드",
    "role": "지휘 · 관제",
    "last_active": "2026-11-29T23:50:49+09:00",
-   "status": "working",
-   "bubble": "작업 진행 중",
-   "task": "지시받은 작업 진행 중"
+   "status": "idle",
+   "bubble": "지시 대기",
+   "task": "대기 · 다음 지시 확인 중"
   },
   {
    "id": "muse",
@@ -22,8 +22,8 @@
    "role": "초안 · 사진",
    "status": "idle",
    "bubble": "호출 대기",
-   "task": "오늘 호출 기록 있음 · 대기",
-   "last_active": "2026-11-29T20:05:22+09:00"
+   "task": "최근 호출 없음 · 대기",
+   "last_active": "2026-11-29T18:58:44+09:00"
   },
   {
    "id": "aside",
@@ -41,7 +41,7 @@
    "status": "idle",
    "bubble": "호출 대기",
    "task": "검사 요청 대기",
-   "last_active": "2026-11-29T20:09:33+09:00"
+   "last_active": "2026-11-12T17:11:11+09:00"
   },
   {
    "id": "chatgpt",
@@ -103,8 +103,8 @@
    "role": "블로그 슬롯 담당",
    "status": "idle",
    "bubble": "지시 대기",
-   "task": "오늘 작업 기록 있음 · 대기",
-   "last_active": "2026-11-29T22:39:11+09:00"
+   "task": "지시 대기",
+   "last_active": ""
   },
   {
    "id": "fable",
@@ -134,248 +134,7 @@
    "last_active": ""
   }
  ],
- "events": [
-  {
-   "time": "2026-11-29T23:51:01+09:00",
-   "kind": "note",
-   "from": "",
-   "to": "claude",
-   "title": "클로드: 작업 시작",
-   "coarse": false
-  },
-  {
-   "time": "2026-11-29T23:34:23+09:00",
-   "kind": "note",
-   "from": "",
-   "to": "claude",
-   "title": "클로드: 작업 마침 · 대기",
-   "coarse": false
-  },
-  {
-   "time": "2026-11-29T23:29:21+09:00",
-   "kind": "note",
-   "from": "",
-   "to": "claude",
-   "title": "클로드: 작업 시작",
-   "coarse": false
-  },
-  {
-   "time": "2026-11-29T23:22:50+09:00",
-   "kind": "note",
-   "from": "",
-   "to": "claude",
-   "title": "클로드: 작업 마침 · 대기",
-   "coarse": false
-  },
-  {
-   "time": "2026-11-29T23:17:17+09:00",
-   "kind": "note",
-   "from": "",
-   "to": "claude",
-   "title": "클로드: 작업 시작",
-   "coarse": false
-  },
-  {
-   "time": "2026-11-29T23:04:38+09:00",
-   "kind": "note",
-   "from": "",
-   "to": "claude",
-   "title": "클로드: 작업 마침 · 대기",
-   "coarse": false
-  },
-  {
-   "time": "2026-11-29T22:50:57+09:00",
-   "kind": "note",
-   "from": "",
-   "to": "claude",
-   "title": "클로드: 작업 시작",
-   "coarse": false
-  },
-  {
-   "time": "2026-11-29T22:50:14+09:00",
-   "kind": "note",
-   "from": "",
-   "to": "claude",
-   "title": "클로드: 작업 마침 · 대기",
-   "coarse": false
-  },
-  {
-   "time": "2026-11-29T22:43:22+09:00",
-   "kind": "report",
-   "from": "opus",
-   "to": "claude",
-   "title": "Opus 보조 → 클로드: 작업 보고",
-   "coarse": false
-  },
-  {
-   "time": "2026-11-29T22:22:20+09:00",
-   "kind": "dispatch",
-   "from": "claude",
-   "to": "opus",
-   "title": "클로드 → Opus 보조: 작업 배정",
-   "coarse": false
-  },
-  {
-   "time": "2026-11-29T22:21:58+09:00",
-   "kind": "note",
-   "from": "",
-   "to": "claude",
-   "title": "클로드: 작업 시작",
-   "coarse": false
-  },
-  {
-   "time": "2026-11-29T22:17:56+09:00",
-   "kind": "note",
-   "from": "",
-   "to": "claude",
-   "title": "클로드: 작업 마침 · 대기",
-   "coarse": false
-  },
-  {
-   "time": "2026-11-29T22:13:15+09:00",
-   "kind": "report",
-   "from": "opus",
-   "to": "claude",
-   "title": "Opus 보조 → 클로드: 작업 보고",
-   "coarse": false
-  },
-  {
-   "time": "2026-11-29T22:08:12+09:00",
-   "kind": "note",
-   "from": "",
-   "to": "claude",
-   "title": "클로드: 작업 시작",
-   "coarse": false
-  },
-  {
-   "time": "2026-11-29T22:08:12+09:00",
-   "kind": "dispatch",
-   "from": "claude",
-   "to": "opus",
-   "title": "클로드 → Opus 보조: 작업 배정",
-   "coarse": false
-  },
-  {
-   "time": "2026-11-29T22:06:24+09:00",
-   "kind": "dispatch",
-   "from": "claude",
-   "to": "aside",
-   "title": "클로드 → 어사이드: 화면 작업 지시",
-   "coarse": false
-  },
-  {
-   "time": "2026-11-29T22:04:14+09:00",
-   "kind": "dispatch",
-   "from": "claude",
-   "to": "aside",
-   "title": "클로드 → 어사이드: 화면 작업 지시",
-   "coarse": false
-  },
-  {
-   "time": "2026-11-29T22:02:24+09:00",
-   "kind": "dispatch",
-   "from": "claude",
-   "to": "aside",
-   "title": "클로드 → 어사이드: 화면 작업 지시",
-   "coarse": false
-  },
-  {
-   "time": "2026-11-29T22:00:50+09:00",
-   "kind": "dispatch",
-   "from": "claude",
-   "to": "aside",
-   "title": "클로드 → 어사이드: 화면 작업 지시",
-   "coarse": false
-  },
-  {
-   "time": "2026-11-29T21:58:12+09:00",
-   "kind": "dispatch",
-   "from": "claude",
-   "to": "aside",
-   "title": "클로드 → 어사이드: 화면 작업 지시",
-   "coarse": false
-  },
-  {
-   "time": "2026-11-29T21:56:01+09:00",
-   "kind": "note",
-   "from": "",
-   "to": "claude",
-   "title": "클로드: 작업 마침 · 대기",
-   "coarse": false
-  },
-  {
-   "time": "2026-11-29T21:55:16+09:00",
-   "kind": "dispatch",
-   "from": "claude",
-   "to": "aside",
-   "title": "클로드 → 어사이드: 화면 작업 지시",
-   "coarse": false
-  },
-  {
-   "time": "2026-11-29T21:55:16+09:00",
-   "kind": "dispatch",
-   "from": "claude",
-   "to": "muse",
-   "title": "클로드 → 뮤즈: 요청 전송",
-   "coarse": false
-  },
-  {
-   "time": "2026-11-29T21:52:19+09:00",
-   "kind": "dispatch",
-   "from": "claude",
-   "to": "aside",
-   "title": "클로드 → 어사이드: 화면 작업 지시",
-   "coarse": false
-  },
-  {
-   "time": "2026-11-29T21:50:53+09:00",
-   "kind": "note",
-   "from": "",
-   "to": "claude",
-   "title": "클로드: 작업 시작",
-   "coarse": false
-  },
-  {
-   "time": "2026-11-29T21:49:46+09:00",
-   "kind": "dispatch",
-   "from": "claude",
-   "to": "aside",
-   "title": "클로드 → 어사이드: 화면 작업 지시",
-   "coarse": false
-  },
-  {
-   "time": "2026-11-29T21:49:46+09:00",
-   "kind": "dispatch",
-   "from": "claude",
-   "to": "muse",
-   "title": "클로드 → 뮤즈: 요청 전송",
-   "coarse": false
-  },
-  {
-   "time": "2026-11-29T21:45:43+09:00",
-   "kind": "dispatch",
-   "from": "claude",
-   "to": "aside",
-   "title": "클로드 → 어사이드: 화면 작업 지시",
-   "coarse": false
-  },
-  {
-   "time": "2026-11-29T21:44:17+09:00",
-   "kind": "note",
-   "from": "",
-   "to": "claude",
-   "title": "클로드: 작업 마침 · 대기",
-   "coarse": false
-  },
-  {
-   "time": "2026-11-29T21:43:55+09:00",
-   "kind": "dispatch",
-   "from": "claude",
-   "to": "aside",
-   "title": "클로드 → 어사이드: 화면 작업 지시",
-   "coarse": false
-  }
- ],
+ "events": [],
  "agents": [
   {
    "id": "blog-a",
@@ -384,8 +143,8 @@
    "status": "idle",
    "zone": "desk",
    "bubble": "다음 슬롯 대기",
-   "task": "오늘 원고 2건 임시저장 · 다음 슬롯 대기",
-   "last_active": "2026-11-29T19:11:17+09:00"
+   "task": "다음 슬롯 대기",
+   "last_active": ""
   },
   {
    "id": "blog-b",
@@ -394,8 +153,8 @@
    "status": "idle",
    "zone": "desk",
    "bubble": "다음 슬롯 대기",
-   "task": "오늘 원고 2건 임시저장 · 다음 슬롯 대기",
-   "last_active": "2026-11-29T20:14:07+09:00"
+   "task": "다음 슬롯 대기",
+   "last_active": ""
   },
   {
    "id": "blog-c",
@@ -471,53 +230,22 @@
    "id": "pubcheck",
    "name": "발행 체크 수집기",
    "role": "발행 현황 수집",
-   "status": "working",
+   "status": "idle",
    "zone": "reception",
-   "bubble": "발행 현황 수집 중",
-   "task": "발행 현황 수집 중",
-   "last_active": "2026-11-29T23:50:56+09:00"
+   "bubble": "다음 수집 대기",
+   "task": "대기 · 주기 수집",
+   "last_active": "2026-11-29T23:56:29+09:00"
   },
   {
    "id": "insight",
    "name": "인사이트 수집기",
    "role": "채널 지표 수집",
-   "status": "idle",
+   "status": "offline",
    "zone": "lounge",
-   "bubble": "오늘 수집 완료",
-   "task": "오늘 수집 완료 · 대기",
+   "bubble": "",
+   "task": "오늘 수집 기록 없음",
    "last_active": "2026-11-29T07:44:58+09:00"
   }
  ],
- "logs": [
-  {
-   "time": "2026-11-29T19:48:00+09:00",
-   "agent": "blog-b",
-   "title": "블로그 원고 1건 임시저장",
-   "detail": "블로그팀 B · 초안·검수 후 임시저장"
-  },
-  {
-   "time": "2026-11-29T18:35:00+09:00",
-   "agent": "blog-a",
-   "title": "블로그 원고 1건 임시저장",
-   "detail": "블로그팀 A · 초안·검수 후 임시저장"
-  },
-  {
-   "time": "2026-11-29T10:48:00+09:00",
-   "agent": "blog-b",
-   "title": "블로그 원고 1건 임시저장",
-   "detail": "블로그팀 B · 초안·검수 후 임시저장"
-  },
-  {
-   "time": "2026-11-29T10:02:00+09:00",
-   "agent": "blog-a",
-   "title": "블로그 원고 1건 임시저장",
-   "detail": "블로그팀 A · 초안·검수 후 임시저장"
-  },
-  {
-   "time": "2026-11-29T07:44:58+09:00",
-   "agent": "insight",
-   "title": "채널 지표 수집 1회 완료",
-   "detail": "하루 지표 수집"
-  }
- ]
+ "logs": []
 }
