@@ -1,20 +1,20 @@
 {
- "updated_at": "2026-11-30T01:43:10+09:00",
+ "updated_at": "2026-11-30T01:52:11+09:00",
  "source": "pc",
  "summary": {
   "done_today": 0,
-  "working": 2,
-  "idle": 12
+  "working": 1,
+  "idle": 13
  },
  "cast": [
   {
    "id": "claude",
    "name": "클로드",
    "role": "지휘 · 관제",
-   "last_active": "2026-11-30T01:43:11+09:00",
+   "last_active": "2026-11-30T01:50:49+09:00",
    "status": "working",
    "bubble": "작업 진행 중",
-   "task": "지시받은 작업 지휘 중 · AI 1명 가동"
+   "task": "지시받은 작업 진행 중"
   },
   {
    "id": "muse",
@@ -119,9 +119,9 @@
    "id": "routine",
    "name": "클라우드 루틴",
    "role": "새벽 키워드 수집",
-   "status": "working",
-   "bubble": "새벽 키워드 수집 중",
-   "task": "예정 시간대 기준 표시 · 키워드 수집",
+   "status": "idle",
+   "bubble": "다음 새벽 대기",
+   "task": "다음 새벽 실행 대기",
    "last_active": ""
   },
   {
@@ -315,7 +315,7 @@
    "zone": "reception",
    "bubble": "발행 현황 수집 중",
    "task": "발행 현황 수집 중",
-   "last_active": "2026-11-30T01:41:20+09:00"
+   "last_active": "2026-11-30T01:52:10+09:00"
   },
   {
    "id": "insight",
