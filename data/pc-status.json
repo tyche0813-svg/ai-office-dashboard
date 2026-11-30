@@ -1,20 +1,20 @@
 {
- "updated_at": "2026-12-01T06:57:44+09:00",
+ "updated_at": "2026-12-01T07:07:24+09:00",
  "source": "pc",
  "summary": {
   "done_today": 1,
-  "working": 1,
-  "idle": 13
+  "working": 2,
+  "idle": 12
  },
  "cast": [
   {
    "id": "claude",
    "name": "클로드",
    "role": "지휘 · 관제",
-   "last_active": "2026-12-01T06:54:12+09:00",
+   "last_active": "2026-12-01T07:06:21+09:00",
    "status": "working",
-   "bubble": "작업 진행 중",
-   "task": "지시받은 작업 진행 중"
+   "bubble": "작업 지시 중",
+   "task": "지시받은 작업 지휘 중 · AI 1명 가동"
   },
   {
    "id": "muse",
@@ -110,10 +110,10 @@
    "id": "fable",
    "name": "Fable",
    "role": "앱 개발 담당",
-   "status": "resting",
-   "bubble": "방금 마침 · 휴식",
-   "task": "오늘 작업 기록 있음 · 대기",
-   "last_active": "2026-12-01T06:53:42+09:00"
+   "status": "working",
+   "bubble": "앱·화면 개발 중",
+   "task": "앱 개발 작업 진행 중",
+   "last_active": "2026-12-01T07:06:21+09:00"
   },
   {
    "id": "routine",
@@ -135,6 +135,30 @@
   }
  ],
  "events": [
+  {
+   "time": "2026-12-01T07:05:38+09:00",
+   "kind": "dispatch",
+   "from": "claude",
+   "to": "fable",
+   "title": "클로드 → Fable: 개발 작업 배정",
+   "coarse": false
+  },
+  {
+   "time": "2026-12-01T07:00:17+09:00",
+   "kind": "note",
+   "from": "",
+   "to": "claude",
+   "title": "클로드: 작업 시작",
+   "coarse": false
+  },
+  {
+   "time": "2026-12-01T06:59:13+09:00",
+   "kind": "note",
+   "from": "",
+   "to": "claude",
+   "title": "클로드: 작업 마침 · 대기",
+   "coarse": false
+  },
   {
    "time": "2026-12-01T06:57:44+09:00",
    "kind": "report",
@@ -350,30 +374,6 @@
    "to": "claude",
    "title": "클로드: 작업 마침 · 대기",
    "coarse": false
-  },
-  {
-   "time": "2026-12-01T04:04:57+09:00",
-   "kind": "dispatch",
-   "from": "claude",
-   "to": "aside",
-   "title": "클로드 → 어사이드: 화면 작업 지시",
-   "coarse": false
-  },
-  {
-   "time": "2026-12-01T04:04:13+09:00",
-   "kind": "dispatch",
-   "from": "claude",
-   "to": "aside",
-   "title": "클로드 → 어사이드: 화면 작업 지시",
-   "coarse": false
-  },
-  {
-   "time": "2026-12-01T04:03:29+09:00",
-   "kind": "dispatch",
-   "from": "claude",
-   "to": "aside",
-   "title": "클로드 → 어사이드: 화면 작업 지시",
-   "coarse": false
   }
  ],
  "agents": [
@@ -411,10 +411,10 @@
    "id": "shorts",
    "name": "쇼츠 작업자",
    "role": "쇼츠 영상 제작",
-   "status": "resting",
-   "zone": "lounge",
-   "bubble": "한 건 끝! 잠깐 휴식",
-   "task": "쇼츠 파이프라인 1건 완료",
+   "status": "idle",
+   "zone": "desk",
+   "bubble": "새 요청 기다리는 중",
+   "task": "대기 · 새 요청 확인 중",
    "last_active": "2026-12-01T06:38:24+09:00"
   },
   {
@@ -475,7 +475,7 @@
    "zone": "reception",
    "bubble": "다음 수집 대기",
    "task": "대기 · 주기 수집",
-   "last_active": "2026-12-01T06:33:57+09:00"
+   "last_active": "2026-12-01T07:04:09+09:00"
   },
   {
    "id": "insight",
