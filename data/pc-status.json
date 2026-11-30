@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-01T00:50:24+09:00",
+ "updated_at": "2026-12-01T01:02:16+09:00",
  "source": "pc",
  "summary": {
   "done_today": 0,
@@ -11,9 +11,9 @@
    "id": "claude",
    "name": "클로드",
    "role": "지휘 · 관제",
-   "last_active": "2026-12-01T00:50:22+09:00",
+   "last_active": "2026-12-01T01:00:06+09:00",
    "status": "working",
-   "bubble": "작업 지시 중",
+   "bubble": "작업 진행 중",
    "task": "지시받은 작업 지휘 중 · AI 1명 가동"
   },
   {
@@ -110,18 +110,18 @@
    "id": "fable",
    "name": "Fable",
    "role": "앱 개발 담당",
-   "status": "working",
-   "bubble": "앱·화면 개발 중",
-   "task": "앱 개발 작업 진행 중",
-   "last_active": "2026-12-01T00:50:25+09:00"
+   "status": "resting",
+   "bubble": "방금 마침 · 휴식",
+   "task": "오늘 작업 기록 있음 · 대기",
+   "last_active": "2026-12-01T00:58:15+09:00"
   },
   {
    "id": "routine",
    "name": "클라우드 루틴",
    "role": "새벽 키워드 수집",
-   "status": "idle",
-   "bubble": "다음 새벽 대기",
-   "task": "다음 새벽 실행 대기",
+   "status": "working",
+   "bubble": "새벽 키워드 수집 중",
+   "task": "예정 시간대 기준 표시 · 키워드 수집",
    "last_active": ""
   },
   {
@@ -135,6 +135,22 @@
   }
  ],
  "events": [
+  {
+   "time": "2026-12-01T01:02:16+09:00",
+   "kind": "report",
+   "from": "fable",
+   "to": "claude",
+   "title": "Fable → 클로드: 작업 보고",
+   "coarse": false
+  },
+  {
+   "time": "2026-12-01T01:00:07+09:00",
+   "kind": "note",
+   "from": "",
+   "to": "routine",
+   "title": "클라우드 루틴: 새벽 키워드 실행 시간",
+   "coarse": false
+  },
   {
    "time": "2026-12-01T00:47:33+09:00",
    "kind": "dispatch",
@@ -299,7 +315,7 @@
    "zone": "reception",
    "bubble": "다음 수집 대기",
    "task": "대기 · 주기 수집",
-   "last_active": "2026-12-01T00:47:11+09:00"
+   "last_active": "2026-12-01T00:58:10+09:00"
   },
   {
    "id": "insight",
