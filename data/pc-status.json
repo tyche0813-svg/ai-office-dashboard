@@ -1,38 +1,38 @@
 {
- "updated_at": "2026-11-30T21:19:47+09:00",
+ "updated_at": "2026-11-30T21:29:27+09:00",
  "source": "pc",
  "summary": {
-  "done_today": 4,
-  "working": 3,
-  "idle": 11
+  "done_today": 5,
+  "working": 1,
+  "idle": 13
  },
  "cast": [
   {
    "id": "claude",
    "name": "클로드",
    "role": "지휘 · 관제",
-   "last_active": "2026-11-30T21:19:47+09:00",
+   "last_active": "2026-11-30T21:28:44+09:00",
    "status": "working",
-   "bubble": "작업 지시 중",
-   "task": "지시받은 작업 지휘 중 · AI 2명 가동"
+   "bubble": "작업 진행 중",
+   "task": "지시받은 작업 진행 중"
   },
   {
    "id": "muse",
    "name": "뮤즈",
    "role": "초안 · 사진",
-   "status": "working",
-   "bubble": "대본·음성 작업 중",
-   "task": "영상 대본·음성 요청 처리 중",
+   "status": "resting",
+   "bubble": "방금 마침 · 휴식",
+   "task": "오늘 호출 기록 있음 · 대기",
    "last_active": "2026-11-30T21:19:23+09:00"
   },
   {
    "id": "aside",
    "name": "어사이드",
    "role": "브라우저 · 에디터 조작",
-   "status": "working",
-   "bubble": "에디터 입력 중",
-   "task": "블로그 에디터 입력·임시저장 진행 중",
-   "last_active": "2026-11-30T21:19:47+09:00"
+   "status": "resting",
+   "bubble": "방금 마침 · 휴식",
+   "task": "대기 · 브라우저 켜져 있음",
+   "last_active": "2026-11-30T21:19:46+09:00"
   },
   {
    "id": "exaone",
@@ -135,6 +135,54 @@
   }
  ],
  "events": [
+  {
+   "time": "2026-11-30T21:29:04+09:00",
+   "kind": "dispatch",
+   "from": "claude",
+   "to": "aside",
+   "title": "클로드 → 어사이드: 화면 작업 지시",
+   "coarse": false
+  },
+  {
+   "time": "2026-11-30T21:27:56+09:00",
+   "kind": "dispatch",
+   "from": "claude",
+   "to": "aside",
+   "title": "클로드 → 어사이드: 화면 작업 지시",
+   "coarse": false
+  },
+  {
+   "time": "2026-11-30T21:26:49+09:00",
+   "kind": "dispatch",
+   "from": "claude",
+   "to": "aside",
+   "title": "클로드 → 어사이드: 화면 작업 지시",
+   "coarse": false
+  },
+  {
+   "time": "2026-11-30T21:24:15+09:00",
+   "kind": "dispatch",
+   "from": "claude",
+   "to": "aside",
+   "title": "클로드 → 어사이드: 화면 작업 지시",
+   "coarse": false
+  },
+  {
+   "time": "2026-11-30T21:24:15+09:00",
+   "kind": "dispatch",
+   "from": "claude",
+   "to": "muse",
+   "title": "클로드 → 뮤즈: 요청 전송",
+   "coarse": false
+  },
+  {
+   "time": "2026-11-30T21:23:07+09:00",
+   "kind": "report",
+   "from": "aside",
+   "to": "claude",
+   "title": "어사이드 → 클로드: 임시저장 1건 완료",
+   "coarse": false
+  },
   {
    "time": "2026-11-30T21:19:46+09:00",
    "kind": "dispatch",
@@ -326,54 +374,6 @@
    "to": "aside",
    "title": "Opus 보조 → 어사이드: 화면 작업 지시",
    "coarse": false
-  },
-  {
-   "time": "2026-11-30T20:47:36+09:00",
-   "kind": "dispatch",
-   "from": "opus",
-   "to": "exaone",
-   "title": "Opus 보조 → 엑사원: 문체 검사 요청",
-   "coarse": true
-  },
-  {
-   "time": "2026-11-30T20:47:06+09:00",
-   "kind": "dispatch",
-   "from": "opus",
-   "to": "exaone",
-   "title": "Opus 보조 → 엑사원: 문체 검사 요청",
-   "coarse": true
-  },
-  {
-   "time": "2026-11-30T20:46:36+09:00",
-   "kind": "dispatch",
-   "from": "opus",
-   "to": "exaone",
-   "title": "Opus 보조 → 엑사원: 문체 검사 요청",
-   "coarse": true
-  },
-  {
-   "time": "2026-11-30T20:45:06+09:00",
-   "kind": "report",
-   "from": "muse",
-   "to": "opus",
-   "title": "뮤즈 → Opus 보조: 초안 전달",
-   "coarse": true
-  },
-  {
-   "time": "2026-11-30T20:41:50+09:00",
-   "kind": "dispatch",
-   "from": "opus",
-   "to": "aside",
-   "title": "Opus 보조 → 어사이드: 화면 작업 지시",
-   "coarse": false
-  },
-  {
-   "time": "2026-11-30T20:41:50+09:00",
-   "kind": "dispatch",
-   "from": "opus",
-   "to": "muse",
-   "title": "Opus 보조 → 뮤즈: 요청 전송",
-   "coarse": false
   }
  ],
  "agents": [
@@ -395,7 +395,7 @@
    "zone": "desk",
    "bubble": "원고 작성·검수 중",
    "task": "블로그 원고 1건 작성·검수 중",
-   "last_active": "2026-11-30T21:19:46+09:00"
+   "last_active": "2026-11-30T21:22:53+09:00"
   },
   {
    "id": "blog-c",
@@ -421,11 +421,11 @@
    "id": "reels",
    "name": "릴스 작업자",
    "role": "릴스 영상 제작",
-   "status": "idle",
+   "status": "working",
    "zone": "desk",
-   "bubble": "새 요청 기다리는 중",
-   "task": "대기 · 새 요청 확인 중",
-   "last_active": ""
+   "bubble": "작업 진행 중",
+   "task": "릴스 파이프라인 1건 진행 중",
+   "last_active": "2026-11-30T21:29:27+09:00"
   },
   {
    "id": "clip",
@@ -471,11 +471,11 @@
    "id": "pubcheck",
    "name": "발행 체크 수집기",
    "role": "발행 현황 수집",
-   "status": "idle",
+   "status": "working",
    "zone": "reception",
-   "bubble": "다음 수집 대기",
-   "task": "대기 · 주기 수집",
-   "last_active": "2026-11-30T21:16:11+09:00"
+   "bubble": "발행 현황 수집 중",
+   "task": "발행 현황 수집 중",
+   "last_active": "2026-11-30T21:27:38+09:00"
   },
   {
    "id": "insight",
@@ -536,6 +536,12 @@
    "agent": "shorts",
    "title": "쇼츠 파이프라인 작업 시작",
    "detail": "요청을 받아 제작을 시작"
+  },
+  {
+   "time": "2026-11-30T20:29:00+09:00",
+   "agent": "blog-b",
+   "title": "블로그 원고 1건 임시저장",
+   "detail": "블로그팀 B · 초안·검수 후 임시저장"
   },
   {
    "time": "2026-11-30T18:41:00+09:00",
