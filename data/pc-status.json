@@ -1,17 +1,17 @@
 {
- "updated_at": "2026-12-01T09:59:50+09:00",
+ "updated_at": "2026-12-01T10:08:52+09:00",
  "source": "pc",
  "summary": {
   "done_today": 3,
-  "working": 2,
-  "idle": 12
+  "working": 1,
+  "idle": 13
  },
  "cast": [
   {
    "id": "claude",
    "name": "클로드",
    "role": "지휘 · 관제",
-   "last_active": "2026-12-01T09:53:06+09:00",
+   "last_active": "2026-12-01T10:00:07+09:00",
    "status": "idle",
    "bubble": "지시 대기",
    "task": "대기 · 다음 지시 확인 중"
@@ -20,10 +20,10 @@
    "id": "muse",
    "name": "뮤즈",
    "role": "초안 · 사진",
-   "status": "working",
-   "bubble": "초안·사진 작업 중",
-   "task": "블로그 초안·사진 요청 처리 중",
-   "last_active": "2026-12-01T09:59:50+09:00"
+   "status": "idle",
+   "bubble": "호출 대기",
+   "task": "오늘 호출 기록 있음 · 대기",
+   "last_active": "2026-12-01T09:24:40+09:00"
   },
   {
    "id": "aside",
@@ -32,7 +32,7 @@
    "status": "working",
    "bubble": "웹 화면 조작 중",
    "task": "브라우저 웹 작업 진행 중",
-   "last_active": "2026-12-01T09:59:50+09:00"
+   "last_active": "2026-12-01T10:08:52+09:00"
   },
   {
    "id": "exaone",
@@ -135,6 +135,54 @@
   }
  ],
  "events": [
+  {
+   "time": "2026-12-01T10:08:52+09:00",
+   "kind": "dispatch",
+   "from": "claude",
+   "to": "aside",
+   "title": "클로드 → 어사이드: 화면 작업 지시",
+   "coarse": false
+  },
+  {
+   "time": "2026-12-01T10:07:04+09:00",
+   "kind": "dispatch",
+   "from": "claude",
+   "to": "aside",
+   "title": "클로드 → 어사이드: 화면 작업 지시",
+   "coarse": false
+  },
+  {
+   "time": "2026-12-01T10:05:38+09:00",
+   "kind": "dispatch",
+   "from": "claude",
+   "to": "aside",
+   "title": "클로드 → 어사이드: 화면 작업 지시",
+   "coarse": false
+  },
+  {
+   "time": "2026-12-01T10:05:16+09:00",
+   "kind": "note",
+   "from": "",
+   "to": "claude",
+   "title": "클로드: 작업 마침 · 대기",
+   "coarse": false
+  },
+  {
+   "time": "2026-12-01T10:02:25+09:00",
+   "kind": "dispatch",
+   "from": "claude",
+   "to": "aside",
+   "title": "클로드 → 어사이드: 화면 작업 지시",
+   "coarse": false
+  },
+  {
+   "time": "2026-12-01T10:00:16+09:00",
+   "kind": "note",
+   "from": "",
+   "to": "claude",
+   "title": "클로드: 작업 시작",
+   "coarse": false
+  },
   {
    "time": "2026-12-01T09:59:50+09:00",
    "kind": "dispatch",
@@ -326,54 +374,6 @@
    "to": "aside",
    "title": "Opus 보조 → 어사이드: 에디터 입력 지시",
    "coarse": true
-  },
-  {
-   "time": "2026-12-01T09:29:14+09:00",
-   "kind": "report",
-   "from": "aside",
-   "to": "opus",
-   "title": "어사이드 → Opus 보조: 에디터 입력 기록",
-   "coarse": true
-  },
-  {
-   "time": "2026-12-01T09:29:14+09:00",
-   "kind": "dispatch",
-   "from": "opus",
-   "to": "aside",
-   "title": "Opus 보조 → 어사이드: 화면 작업 지시",
-   "coarse": false
-  },
-  {
-   "time": "2026-12-01T09:27:30+09:00",
-   "kind": "dispatch",
-   "from": "opus",
-   "to": "exaone",
-   "title": "Opus 보조 → 엑사원: 문체 검사 요청",
-   "coarse": true
-  },
-  {
-   "time": "2026-12-01T09:27:11+09:00",
-   "kind": "dispatch",
-   "from": "opus",
-   "to": "exaone",
-   "title": "Opus 보조 → 엑사원: 문체 검사 요청",
-   "coarse": true
-  },
-  {
-   "time": "2026-12-01T09:24:40+09:00",
-   "kind": "report",
-   "from": "muse",
-   "to": "opus",
-   "title": "뮤즈 → Opus 보조: 초안 전달",
-   "coarse": true
-  },
-  {
-   "time": "2026-12-01T09:24:33+09:00",
-   "kind": "dispatch",
-   "from": "opus",
-   "to": "aside",
-   "title": "Opus 보조 → 어사이드: 화면 작업 지시",
-   "coarse": false
   }
  ],
  "agents": [
@@ -475,7 +475,7 @@
    "zone": "reception",
    "bubble": "발행 현황 수집 중",
    "task": "발행 현황 수집 중",
-   "last_active": "2026-12-01T09:57:41+09:00"
+   "last_active": "2026-12-01T10:08:29+09:00"
   },
   {
    "id": "insight",
