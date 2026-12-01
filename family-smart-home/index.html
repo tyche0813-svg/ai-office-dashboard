@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#171436">
+<meta name="description" content="우리 집 스마트 홈 · 가족 실시간 대화방. 가족 카드, 개인 코너, AI 사무실, 사진·위치 채팅을 한 화면에서.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="우리 집">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="styles.css">
+<title>우리 집 스마트 홈</title>
+</head>
+<body>
+<div class="app" id="appRoot">
+
+  <header class="topbar">
+    <div class="brand-row">
+      <span class="brand-dot" aria-hidden="true"></span>
+      <h1 class="brand">우리 집 스마트 홈</h1>
+      <nav class="tabs" role="tablist" aria-label="화면 전환">
+        <button class="tab is-active" id="tabHome" data-tab="home" role="tab" aria-selected="true" aria-controls="screenHome">🏠 가족 홈</button>
+        <button class="tab" id="tabOffice" data-tab="office" role="tab" aria-selected="false" aria-controls="screenOffice">💼 아빠 AI 사무실</button>
+      </nav>
+    </div>
+    <div class="status-row">
+      <button class="pill pill-alarm" id="alarmBtn" type="button" aria-pressed="false">🔔 알람 켜기</button>
+      <span class="pill pill-sync" id="syncBadge"><i class="dot"></i><span id="syncBadgeText">실시간 동기화 중</span></span>
+      <button class="icon-btn" id="settingsBtn" type="button" aria-label="동기화 설정" title="동기화 설정">⚙️</button>
+    </div>
+  </header>
+
+  <!-- 가족 홈 -->
+  <main class="screen" id="screenHome" role="tabpanel" aria-labelledby="tabHome">
+    <section class="hero">
+      <h2>🏡 우리 집 스마트 대시보드</h2>
+      <p>가족 메뉴를 선택하거나, 대화방에서 사진·위치·메시지를 실시간으로 나눠보세요</p>
+    </section>
+
+    <section class="member-grid" id="memberGrid" aria-label="가족 구성원"></section>
+
+    <section class="chat-card" aria-label="가족 대화방">
+      <div class="chat-head">
+        <div class="chat-title"><span class="live-dot" aria-hidden="true"></span>우리 집 실시간 가족 대화방</div>
+        <span class="chat-sync" id="chatSyncLabel">3초 자동 동기화</span>
+      </div>
+
+      <div class="speaker-row">
+        <span class="speaker-label">말하는 사람:</span>
+        <div class="speaker-chips" id="speakerChips" role="group" aria-label="말하는 사람 선택"></div>
+      </div>
+
+      <div class="messages" id="messages" role="log" aria-live="polite" aria-label="대화 내용"></div>
+
+      <div class="composer-tools">
+        <button class="tool-btn" id="locBtn" type="button">📍 현재 위치</button>
+        <button class="tool-btn" id="photoBtn" type="button">📷 사진</button>
+        <span class="composer-hint" id="composerHint">가족에게 바로 전달돼요</span>
+      </div>
+
+      <form class="composer" id="chatForm" autocomplete="off">
+        <input class="chat-input" id="chatInput" type="text" placeholder="메시지를 입력하세요" maxlength="500" aria-label="메시지 입력">
+        <button class="send-btn" type="submit" aria-label="메시지 전송">➤</button>
+      </form>
+      <input id="photoInput" type="file" accept="image/*" hidden>
+    </section>
+
+    <p class="footnote" id="footnote">가족 모두 같은 주소로 접속하면 실시간으로 이어집니다 · ⚙️에서 Firebase 또는 Supabase 연결</p>
+  </main>
+
+  <!-- 아빠 AI 사무실 -->
+  <main class="screen office-screen hidden" id="screenOffice" role="tabpanel" aria-labelledby="tabOffice">
+    <section class="office-hero">
+      <button class="ghost-back" type="button" data-tab="home">← 가족 홈</button>
+      <div class="office-id">
+        <div class="office-avatar" id="officeAvatar"></div>
+        <div>
+          <h2>💼 아빠 AI 사무실</h2>
+          <p>오늘의 한 줄 요약과 가족 공지, 할 일을 한 곳에서</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h3>📋 오늘의 한 줄 요약</h3>
+        <span class="panel-meta" id="todayLabel"></span>
+      </div>
+      <textarea id="officeSummary" rows="2" maxlength="300" placeholder="오늘 가족에게 전하고 싶은 한 줄을 적어보세요."></textarea>
+      <div class="save-hint">자동 저장 · 가족 기기와 동기화</div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h3>📢 가족 공지</h3>
+        <span class="panel-meta" id="noticeCount"></span>
+      </div>
+      <form class="list-add" id="noticeForm" autocomplete="off">
+        <input id="noticeInput" type="text" maxlength="120" placeholder="새 공지를 입력하세요">
+        <button type="submit">추가</button>
+      </form>
+      <ul class="check-list" id="noticeList"></ul>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h3>✅ 할 일</h3>
+        <span class="panel-meta" id="todoCount"></span>
+      </div>
+      <form class="list-add" id="todoForm" autocomplete="off">
+        <input id="todoInput" type="text" maxlength="120" placeholder="할 일을 입력하세요">
+        <button type="submit">추가</button>
+      </form>
+      <ul class="check-list" id="todoList"></ul>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h3>📝 메모장</h3>
+        <span class="save-hint">자동 저장</span>
+      </div>
+      <textarea id="officeMemo" rows="6" placeholder="자유롭게 메모하세요. 입력하는 대로 저장됩니다."></textarea>
+    </section>
+
+    <p class="footnote office-footnote">이 화면의 내용도 가족 홈 대화방과 같은 저장소에 보관됩니다.</p>
+  </main>
+</div>
+
+<!-- 알림 토스트 -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- 동기화 설정 -->
+<div class="overlay hidden" id="settingsSheet" aria-hidden="true">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <header class="sheet-head">
+      <h2 id="settingsTitle">⚙️ 실시간 동기화 설정</h2>
+      <button class="sheet-close" type="button" data-close="settingsSheet" aria-label="닫기">✕</button>
+    </header>
+
+    <p class="sheet-desc">지금은 <b id="currentModeName">로컬 모드</b>입니다. 가족 스마트폰끼리 주고받으려면 아래에서 Firebase 또는 Supabase를 연결하세요.</p>
+
+    <div class="mode-list" id="modeList">
+      <label class="mode-card" data-mode="local">
+        <input type="radio" name="syncMode" value="local">
+        <div class="mode-body">
+          <b>로컬 모드</b>
+          <span>설치 없이 바로 사용 · 이 기기(같은 브라우저 탭 포함)에만 저장</span>
+        </div>
+        <span class="mode-check">✓</span>
+      </label>
+      <label class="mode-card" data-mode="firebase">
+        <input type="radio" name="syncMode" value="firebase">
+        <div class="mode-body">
+          <b>Firebase Realtime Database</b>
+          <span>가장 간단한 실시간 동기화 · 주소(URL) 하나만 입력</span>
+        </div>
+        <span class="mode-check">✓</span>
+      </label>
+      <label class="mode-card" data-mode="supabase">
+        <input type="radio" name="syncMode" value="supabase">
+        <div class="mode-body">
+          <b>Supabase</b>
+          <span>무료 Postgres · 프로젝트 URL과 anon key 입력</span>
+        </div>
+        <span class="mode-check">✓</span>
+      </label>
+    </div>
+
+    <div class="cfg-block hidden" id="firebaseCfg">
+      <label class="field-label" for="firebaseUrl">Firebase Realtime Database URL</label>
+      <input class="text-input" id="firebaseUrl" type="url" inputmode="url" placeholder="https://우리집-default-rtdb.firebaseio.com">
+      <p class="field-help">Firebase 콘솔 → Realtime Database → 데이터 탭 상단의 URL을 붙여넣으세요.</p>
+    </div>
+
+    <div class="cfg-block hidden" id="supabaseCfg">
+      <label class="field-label" for="supabaseUrl">Supabase 프로젝트 URL</label>
+      <input class="text-input" id="supabaseUrl" type="url" inputmode="url" placeholder="https://abcdefgh.supabase.co">
+      <label class="field-label" for="supabaseKey">anon public key</label>
+      <textarea class="text-input key-input" id="supabaseKey" rows="3" placeholder="eyJhbGciOi..."></textarea>
+      <p class="field-help">Project Settings → API → anon public 키. README의 SQL로 <code>home_state</code> 표를 먼저 만들어 주세요.</p>
+    </div>
+
+    <div class="test-row">
+      <button class="btn btn-ghost" id="testBtn" type="button">연결 테스트</button>
+      <span class="test-result" id="testResult"></span>
+    </div>
+
+    <div class="sheet-actions">
+      <button class="btn btn-ghost" type="button" data-close="settingsSheet">취소</button>
+      <button class="btn btn-primary" id="saveSettingsBtn" type="button">저장하고 연결</button>
+    </div>
+    <p class="sheet-note">설정 방법과 배포 가이드는 함께 들어 있는 <b>README.md</b>에 정리되어 있어요.</p>
+  </div>
+</div>
+
+<!-- 구성원 편집 -->
+<div class="overlay hidden" id="memberSheet" aria-hidden="true">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="memberTitle">
+    <header class="sheet-head">
+      <h2 id="memberTitle">구성원 추가</h2>
+      <button class="sheet-close" type="button" data-close="memberSheet" aria-label="닫기">✕</button>
+    </header>
+
+    <label class="field-label" for="mName">이름</label>
+    <input class="text-input" id="mName" type="text" maxlength="20" placeholder="예: 엄마, 큰딸, 할머니">
+
+    <label class="field-label" for="mBadge">역할 배지</label>
+    <input class="text-input" id="mBadge" type="text" maxlength="20" placeholder="예: 개인 코너, AI 사무실">
+
+    <span class="field-label">배지 색</span>
+    <div class="tone-row" id="toneRow">
+      <button class="tone-dot tone-blue" type="button" data-tone="blue" aria-label="파랑"></button>
+      <button class="tone-dot tone-pink" type="button" data-tone="pink" aria-label="분홍"></button>
+      <button class="tone-dot tone-mint" type="button" data-tone="mint" aria-label="민트"></button>
+      <button class="tone-dot tone-amber" type="button" data-tone="amber" aria-label="주황"></button>
+      <button class="tone-dot tone-purple" type="button" data-tone="purple" aria-label="보라"></button>
+    </div>
+
+    <label class="field-label" for="mDesc">설명</label>
+    <input class="text-input" id="mDesc" type="text" maxlength="80" placeholder="카드에 보일 짧은 설명">
+
+    <span class="field-label">아바타</span>
+    <div class="avatar-picker" id="avatarPicker">
+      <button class="avatar-opt" type="button" data-avatar="assets/dad.png"><img src="assets/dad.png" alt="아빠 아바타"></button>
+      <button class="avatar-opt" type="button" data-avatar="assets/mom.png"><img src="assets/mom.png" alt="엄마 아바타"></button>
+      <button class="avatar-opt" type="button" data-avatar="assets/kid.png"><img src="assets/kid.png" alt="아이 아바타"></button>
+      <button class="avatar-opt emoji" type="button" data-avatar="😀">😀</button>
+      <button class="avatar-opt emoji" type="button" data-avatar="🐱">🐱</button>
+      <button class="avatar-opt emoji" type="button" data-avatar="🌸">🌸</button>
+    </div>
+    <input class="text-input" id="mAvatar" type="text" maxlength="300" placeholder="이미지 URL 또는 이모지 (직접 입력)">
+    <p class="field-help">이미지 주소를 넣으면 그 사진이, 이모지를 넣으면 이모지가 아바타로 표시됩니다.</p>
+
+    <label class="field-label" for="mLink">연결 링크 <span class="optional">(선택)</span></label>
+    <input class="text-input" id="mLink" type="url" inputmode="url" placeholder="https://familylink.google.com/...">
+    <p class="field-help">링크를 넣으면 카드 버튼이 ‘링크 열기’로 바뀌고, 새 창에서 열립니다.</p>
+
+    <div class="sheet-actions">
+      <button class="btn btn-danger hidden" id="deleteMemberBtn" type="button">삭제</button>
+      <button class="btn btn-ghost" type="button" data-close="memberSheet">취소</button>
+      <button class="btn btn-primary" id="saveMemberBtn" type="button">저장</button>
+    </div>
+  </div>
+</div>
+
+<!-- 개인 코너 -->
+<div class="overlay hidden" id="cornerSheet" aria-hidden="true">
+  <div class="sheet corner-sheet" role="dialog" aria-modal="true" aria-labelledby="cornerTitle">
+    <header class="sheet-head">
+      <h2 id="cornerTitle">개인 코너</h2>
+      <button class="sheet-close" type="button" data-close="cornerSheet" aria-label="닫기">✕</button>
+    </header>
+    <p class="sheet-desc">아이디어 메모와 체크리스트는 자동 저장되고 가족 기기와 동기화됩니다.</p>
+
+    <div class="corner-owner">
+      <div class="corner-avatar" id="cornerAvatar"></div>
+      <div>
+        <b id="cornerName">이름</b>
+        <span id="cornerBadge">개인 코너</span>
+      </div>
+    </div>
+
+    <label class="field-label" for="cornerMemo">아이디어 메모</label>
+    <textarea id="cornerMemo" rows="6" placeholder="떠오르는 아이디어를 자유롭게 적어보세요."></textarea>
+
+    <div class="panel-head corner-head">
+      <span class="field-label">체크리스트</span>
+      <span class="panel-meta" id="cornerCount"></span>
+    </div>
+    <form class="list-add" id="cornerForm" autocomplete="off">
+      <input id="cornerInput" type="text" maxlength="120" placeholder="할 일이나 아이디어를 추가">
+      <button type="submit">추가</button>
+    </form>
+    <ul class="check-list" id="cornerList"></ul>
+    <div class="sheet-actions">
+      <button class="btn btn-primary" type="button" data-close="cornerSheet">완료</button>
+    </div>
+  </div>
+</div>
+
+<noscript><p style="padding:24px;text-align:center;font-family:sans-serif">이 앱을 사용하려면 JavaScript를 켜 주세요.</p></noscript>
+
+<script src="app.js"></script>
+</body>
+</html>
