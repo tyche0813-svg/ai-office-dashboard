@@ -1,5 +1,5 @@
 /* 오늘뭐볼까 · OTT 순위판 — 상대 경로 기준 서비스워커 (GitHub Pages 하위 경로 대응) */
-const VERSION = 'ott-rank-v1.1.0';
+const VERSION = 'ott-rank-v1.1.1';
 const CORE = [
   './',
   './index.html',
