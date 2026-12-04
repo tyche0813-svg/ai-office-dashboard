@@ -1,0 +1,21 @@
+{
+  "name": "오늘뭐볼까 · OTT 순위판",
+  "short_name": "OTT 순위판",
+  "description": "넷플릭스·티빙·쿠팡플레이·웨이브·디즈니+ 한국 인기 순위를 한 화면에서. 초경량 한국형 OTT 순위 통합.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui", "browser"],
+  "orientation": "portrait",
+  "background_color": "#0b0e13",
+  "theme_color": "#0b0e13",
+  "lang": "ko",
+  "dir": "ltr",
+  "categories": ["entertainment", "lifestyle"],
+  "icons": [
+    { "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
