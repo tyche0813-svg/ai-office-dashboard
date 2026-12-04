@@ -1,5 +1,5 @@
 /* 오늘뭐볼까 · OTT 순위판 — 상대 경로 기준 서비스워커 (GitHub Pages 하위 경로 대응) */
-const VERSION = 'ott-rank-v1.0.0';
+const VERSION = 'ott-rank-v1.0.1';
 const CORE = [
   './',
   './index.html',
@@ -33,36 +33,32 @@ self.addEventListener('activate', e => {
   })());
 });
 
+/* 같은 출처 정적 자원: 네트워크 우선(항상 최신) → 실패 시 캐시. 아이콘만 캐시 우선. */
 self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== location.origin) return; // 외부(OTT·유튜브)는 건드리지 않음
 
-  // 페이지 이동: 네트워크 우선 → 오프라인 시 캐시된 첫 화면
-  if (req.mode === 'navigate') {
-    e.respondWith((async () => {
-      try {
-        const fresh = await fetch(req);
-        const cache = await caches.open(VERSION);
-        cache.put(abs('./index.html'), fresh.clone());
-        return fresh;
-      } catch (err) {
-        const cached = await caches.match(abs('./index.html'));
-        return cached || Response.error();
-      }
-    })());
-    return;
-  }
+  const isIcon = url.pathname.includes('/icons/');
 
-  // 정적 자원: 캐시 우선 + 백그라운드 갱신
   e.respondWith((async () => {
     const cache = await caches.open(VERSION);
-    const cached = await cache.match(req, { ignoreSearch: true });
-    const network = fetch(req).then(res => {
-      if (res && res.ok) cache.put(req, res.clone());
-      return res;
-    }).catch(() => null);
-    return cached || (await network) || Response.error();
+    if (isIcon) {
+      const hit = await cache.match(req, { ignoreSearch: true });
+      if (hit) return hit;
+    }
+    try {
+      const fresh = await fetch(req, { cache: 'no-cache' });
+      if (fresh && fresh.ok && fresh.type === 'basic') {
+        const key = req.mode === 'navigate' ? abs('./index.html') : req;
+        cache.put(key, fresh.clone()).catch(() => {});
+      }
+      return fresh;
+    } catch (err) {
+      const cached = await cache.match(req, { ignoreSearch: true })
+        || (req.mode === 'navigate' ? await cache.match(abs('./index.html')) : undefined);
+      return cached || Response.error();
+    }
   })());
 });
