@@ -342,7 +342,7 @@
       $('#emptyTitle').textContent = state.query || state.trip !== 'all'
         ? '아직 이 조건의 추억이 없어요' : '아직 추억이 없어요';
       $('#emptyText').textContent = state.query
-        ? '‘' + state.query + '’로는 찾지 못했어요. 다른 시기로 찾아보거나, 이 시기 사진을 올려 보세요.'
+        ? '‘' + state.query + '’에 맞는 추억을 찾지 못했어요. 다른 시기로 찾아보거나, 이 시기 사진을 올려 보세요.'
         : '여행 사진을 올리면 이곳에 쌓입니다.';
       return;
     }
