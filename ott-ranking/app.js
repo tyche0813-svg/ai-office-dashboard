@@ -68,12 +68,13 @@
     return Math.abs(h);
   }
   function hexToRgb(hex) {
-    const n = parseInt(hex.replace('#', ''), 16);
+    const n = parseInt(String(hex).replace('#', ''), 16);
     return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
   }
   function mix(a, b, t) {
     const A = hexToRgb(a), B = hexToRgb(b);
-    return `rgb(${Math.round(A[0] + (B[0] - A[0]) * t)},${Math.round(A[1] + (B[1] - A[1]) * t)},${Math.round(A[2] + (B[2] - A[2]) * t)})`;
+    const ch = i => Math.max(0, Math.min(255, Math.round(A[i] + (B[i] - A[i]) * t)));
+    return '#' + [0, 1, 2].map(i => ch(i).toString(16).padStart(2, '0')).join('');
   }
   function lighten(hex, t) { return mix(hex, '#ffffff', t); }
   function darken(hex, t) { return mix(hex, '#05070b', t); }
