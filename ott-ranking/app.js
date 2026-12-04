@@ -100,12 +100,14 @@
     }
     return lines;
   }
+  const PALETTE = ['#E50914', '#F5A623', '#2E6BF6', '#7B4DFF', '#0FB5A6', '#E23E8C', '#B5651D', '#2F9E44'];
   function posterSVG(item, w, h, seed) {
-    const base = primaryColor(item);
+    const plat = primaryColor(item);
     const hh = hash(item.id + (seed || ''));
-    const a = darken(base, 0.62 - (hh % 7) / 40);
-    const b = lighten(base, 0.02 + (hh % 5) / 42);
-    const c = lighten(base, 0.34);
+    const base = mix(PALETTE[hh % PALETTE.length], plat, 0.42);   // 작품마다 다른 색 + OTT 색을 섞음
+    const a = darken(base, 0.66 - (hh % 7) / 45);
+    const b = lighten(base, 0.02 + (hh % 5) / 45);
+    const c = lighten(base, 0.3 + (hh % 4) / 40);
     const gid = 'g' + (seed || 'p') + hh.toString(36);
     const glyph = [...item.title][0] || '·';
     const lines = wrap(item.title, 8, 2);
@@ -123,6 +125,7 @@
         </linearGradient>
       </defs>
       <rect width="${vw}" height="${vh}" fill="url(#${gid})"/>
+      <rect x="0" y="0" width="${vw}" height="3" fill="${plat}"/>
       <g opacity=".5" transform="rotate(${rot} ${vw / 2} ${artH / 2})">
         <circle cx="${vw * 0.78}" cy="${artH * 0.26}" r="${vw * 0.34}" fill="rgba(255,255,255,.16)"/>
         <circle cx="${vw * 0.22}" cy="${artH * 0.72}" r="${vw * 0.26}" fill="rgba(0,0,0,.18)"/>
