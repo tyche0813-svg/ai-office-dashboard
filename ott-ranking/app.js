@@ -151,7 +151,7 @@
   }
   function rankOf(item, pid) {
     if (item.ranks && item.ranks[pid]) return { n: item.ranks[pid], chart: false };
-    if (item.chart && item.chart.platform === pid && (state.cat === '전체' || state.cat === '영화')) {
+    if (item.chart && item.chart.platform === pid && state.cat === '영화') {
       return { n: item.chart.rank, chart: true };
     }
     return null;
@@ -168,13 +168,12 @@
     const r = pid ? rankOf(item, pid) : null;
     const rank = r ? `<span class="rank-badge ${r.chart ? 'chart' : (r.n <= 3 ? 'top' : '')}">${r.chart ? '영화' + r.n : r.n}</span>` : '';
     const wished = state.wish.has(item.id);
-    const meta = [item.category === '영화' ? '영화' : item.kind === '영화' ? '영화' : '시리즈'];
-    if (item.season) meta.push(item.season);
+    const genre = item.genre && item.genre !== item.category ? item.genre : '';
     return `<div class="card" role="button" tabindex="0" data-id="${esc(item.id)}" aria-label="${esc(item.title)} 상세 보기">
       <div class="poster">${rank}${posterSVG(item, 82, 116, 'c')}</div>
       <div class="info">
         <div class="t">${esc(item.title)}</div>
-        <div class="m"><span class="tag cat">${esc(item.category)}</span><span>${esc(item.genre || meta[0])}</span><span style="color:var(--tx-faint)">·</span><span>${esc(item.year)}</span>${item.season ? `<span class="tag">${esc(item.season)}</span>` : ''}</div>
+        <div class="m"><span class="tag cat">${esc(item.category)}</span>${genre ? `<span>${esc(genre)}</span>` : ''}<span style="color:var(--tx-faint)">·</span><span>${esc(item.year)}</span>${item.season ? `<span class="tag">${esc(item.season)}</span>` : ''}</div>
         <div class="s">${esc(item.summary)}</div>
         <div class="bot">${platBadges(item)}</div>
       </div>
@@ -228,14 +227,16 @@
 
   function sectionHTML(pid, list) {
     if (!list.length) return '';
-    const nums = list.map(i => rankOf(i, pid)).filter(Boolean).map(r => r.n);
-    const min = Math.min(...nums), max = Math.max(...nums);
-    const cnt = list.length;
+    const unified = list.filter(i => !rankOf(i, pid).chart).map(i => rankOf(i, pid).n);
+    const charted = list.length - unified.length;
+    const min = unified.length ? Math.min(...unified) : 0;
+    const max = unified.length ? Math.max(...unified) : 0;
+    const range = unified.length ? `${min}–${max}위${charted ? ' + 영화차트' : ''}` : '영화 차트';
     return `<section class="section">
       <div class="section-head">
         <h2 class="plat-line"><span class="pdot" style="width:9px;height:9px;border-radius:50%;background:${OTT[pid].color};display:inline-block"></span>${OTT[pid].name}</h2>
-        <span class="cnt">${cnt}편</span>
-        <span class="range">${min}–${max}위</span>
+        <span class="cnt">${list.length}편</span>
+        <span class="range">${range}</span>
       </div>
       <div class="grid">${list.map(it => cardHTML(it, pid)).join('')}</div>
     </section>`;
@@ -267,11 +268,15 @@
 
     const html = PLAT_ORDER.filter(p => state.plats.has(p)).map(pid => {
       const list = items.filter(it => rankOf(it, pid))
-        .sort((a, b) => rankOf(a, pid).n - rankOf(b, pid).n || rankOf(a, pid).chart - rankOf(b, pid).chart);
+        .sort((a, b) => {
+          const ra = rankOf(a, pid), rb = rankOf(b, pid);
+          return (ra.chart ? 1 : 0) - (rb.chart ? 1 : 0) || ra.n - rb.n;
+        });
       return sectionHTML(pid, list);
     }).join('');
 
-    main.innerHTML = html || `<div class="empty"><span class="emoji">🎬</span><p>OTT를 하나 이상 선택해 주세요</p></div>`;
+    main.innerHTML = html || `<div class="empty"><span class="emoji">🎬</span><p>이 조건에 해당하는 순위가 없어요</p>
+      <p class="hint">다른 카테고리나 OTT를 골라보세요.</p></div>`;
   }
 
   /* ── 상세 시트 ── */
@@ -452,4 +457,9 @@
   }
 
   boot();
+
+  // 진단용: 화면에서 난 오류를 모아 둠(사용자 UI에는 영향 없음)
+  window.__ottErrors = [];
+  addEventListener('error', e => window.__ottErrors.push(String(e.message)));
+  addEventListener('unhandledrejection', e => window.__ottErrors.push('rejection: ' + String(e.reason)));
 })();
