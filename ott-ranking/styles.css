@@ -16,7 +16,7 @@
 }
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
-html{-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%;color-scheme:dark}
 body{
   background:
     radial-gradient(1100px 520px at 12% -10%, rgba(255,84,112,.16), transparent 62%),
