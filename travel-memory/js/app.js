@@ -311,37 +311,25 @@
     }
     $('#empty').hidden = true;
 
-    var groups = {};
-    var order = [];
+    var html = '<div class="grid">';
     list.forEach(function (it) {
-      var key = fmtMonth(it.takenAt || it.addedAt);
-      if (!groups[key]) { groups[key] = []; order.push(key); }
-      groups[key].push(it);
+      var t = tripById(it.tripId);
+      var emoji = t ? t.emoji : '📍';
+      var tname = t ? t.name : '기타';
+      html += '<div class="card" role="button" tabindex="0" data-id="' + esc(it.id) + '" aria-label="' + esc(tname + ' ' + fmtDate(it.takenAt)) + '">' +
+        '<img src="' + it.thumb + '" alt="" loading="lazy" decoding="async">';
+      if (it.kind === 'video') html += '<div class="play-badge"><span>▶</span></div>';
+      html += '<div class="card-top">' +
+        (it.kind === 'video' ? '<span class="badge">동영상</span>' : '') +
+        (it.isSample ? '<span class="badge sample">샘플</span>' : '') +
+        '</div>';
+      html += '<div class="card-meta">' +
+        '<div class="card-place">' + esc(emoji + ' ' + tname) + '</div>' +
+        '<div class="card-date">' + esc(fmtDate(it.takenAt)) + '</div>' +
+        (it.memo ? '<div class="card-memo">' + esc(it.memo) + '</div>' : '') +
+        '</div></div>';
     });
-
-    var html = '';
-    order.forEach(function (key) {
-      var items = groups[key];
-      html += '<section class="group"><div class="group-head"><h3>' + esc(key) + '</h3><span>' + items.length + '장</span></div><div class="grid">';
-      items.forEach(function (it) {
-        var t = tripById(it.tripId);
-        var emoji = t ? t.emoji : '📍';
-        var tname = t ? t.name : '기타';
-        html += '<div class="card" role="button" tabindex="0" data-id="' + esc(it.id) + '" aria-label="' + esc(tname + ' ' + fmtDate(it.takenAt)) + '">' +
-          '<img src="' + it.thumb + '" alt="" loading="lazy" decoding="async">';
-        if (it.kind === 'video') html += '<div class="play-badge"><span>▶</span></div>';
-        html += '<div class="card-top">' +
-          (it.kind === 'video' ? '<span class="badge">동영상</span>' : '') +
-          (it.isSample ? '<span class="badge sample">샘플</span>' : '') +
-          '</div>';
-        html += '<div class="card-meta">' +
-          '<div class="card-place">' + esc(emoji + ' ' + tname) + '</div>' +
-          '<div class="card-date">' + esc(fmtDate(it.takenAt)) + '</div>' +
-          (it.memo ? '<div class="card-memo">' + esc(it.memo) + '</div>' : '') +
-          '</div></div>';
-      });
-      html += '</div></section>';
-    });
+    html += '</div>';
     area.innerHTML = html;
 
     $$('.card', area).forEach(function (card) {
