@@ -1,5 +1,5 @@
 /* 오늘뭐볼까 · OTT 순위판 — 상대 경로 기준 서비스워커 (GitHub Pages 하위 경로 대응) */
-const VERSION = 'ott-rank-v1.0.1';
+const VERSION = 'ott-rank-v1.1.0';
 const CORE = [
   './',
   './index.html',
@@ -38,7 +38,7 @@ self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
-  if (url.origin !== location.origin) return; // 외부(OTT·유튜브)는 건드리지 않음
+  if (url.origin !== location.origin) return; // 외부(OTT·유튜브·포스터 image.tmdb.org)는 그대로 통과 — 가로채지 않음
 
   const isIcon = url.pathname.includes('/icons/');
 

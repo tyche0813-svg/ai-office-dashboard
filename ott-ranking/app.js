@@ -145,6 +145,17 @@
     </svg>`;
   }
 
+  /* ── 실제 포스터 (TMDB) ── */
+  /* poster 값이 있으면 SVG 아트워크 위에 실제 포스터를 겹쳐 그린다.
+     네트워크·핫링크 차단·오프라인으로 로드에 실패하면 onerror에서 즉시 감춰
+     아래에 깔린 SVG 아트워크가 그대로 보이게 한다(깨진 이미지 아이콘 노출 없음). */
+  function posterHTML(item, w, h, seed, eager) {
+    const art = posterSVG(item, w, h, seed);
+    const url = item && item.poster;
+    if (!url) return art;
+    return art.replace(/ role="img" aria-label="[^"]*"/, ' aria-hidden="true"') + `<img class="poster-img" src="${esc(url)}" alt="${esc(item.title)} 포스터" loading="${eager ? 'eager' : 'lazy'}" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.style.display='none'">`;
+  }
+
   /* ── 플랫폼 배지 ── */
   function platBadges(item) {
     return (item.platforms || []).map(name => {
@@ -174,7 +185,7 @@
     const wished = state.wish.has(item.id);
     const genre = item.genre && item.genre !== item.category ? item.genre : '';
     return `<div class="card" role="button" tabindex="0" data-id="${esc(item.id)}" aria-label="${esc(item.title)} 상세 보기">
-      <div class="poster">${rank}${posterSVG(item, 82, 116, 'c')}</div>
+      <div class="poster">${rank}${posterHTML(item, 82, 116, 'c')}</div>
       <div class="info">
         <div class="t">${esc(item.title)}</div>
         <div class="m"><span class="tag cat">${esc(item.category)}</span>${genre ? `<span>${esc(genre)}</span>` : ''}<span style="color:var(--tx-faint)">·</span><span>${esc(item.year)}</span>${item.season ? `<span class="tag">${esc(item.season)}</span>` : ''}</div>
@@ -302,7 +313,7 @@
 
     sheetBody.innerHTML = `
       <div class="d-head">
-        <div class="d-poster">${posterSVG(item, 96, 136, 'd')}</div>
+        <div class="d-poster">${posterHTML(item, 96, 136, 'd', true)}</div>
         <div class="d-txt">
           <h2 id="sheetTitle">${esc(item.title)}</h2>
           <div class="d-meta">${metaBits.map((m, i) => `${i ? '<span style="color:var(--tx-faint)">·</span>' : ''}<span>${esc(m)}</span>`).join('')}</div>

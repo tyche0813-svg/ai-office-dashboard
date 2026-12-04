@@ -143,6 +143,7 @@ button{font-family:inherit;color:inherit}
   background:#0d1219;box-shadow:0 4px 14px rgba(0,0,0,.36)
 }
 .poster svg{display:block;width:100%;height:100%}
+.poster .poster-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;background:#0d1219}
 .rank-badge{
   position:absolute;top:0;left:0;z-index:2;min-width:24px;height:22px;padding:0 6px;
   display:inline-flex;align-items:center;justify-content:center;
@@ -212,8 +213,9 @@ button{font-family:inherit;color:inherit}
 }
 .sheet-body{padding:6px 16px 0}
 .d-head{display:flex;gap:13px;margin-top:10px}
-.d-poster{flex:0 0 96px;width:96px;height:136px;border-radius:12px;overflow:hidden;box-shadow:0 8px 22px rgba(0,0,0,.5)}
+.d-poster{position:relative;flex:0 0 96px;width:96px;height:136px;border-radius:12px;overflow:hidden;box-shadow:0 8px 22px rgba(0,0,0,.5)}
 .d-poster svg{display:block;width:100%;height:100%}
+.d-poster .poster-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;background:#0d1219}
 .d-txt{min-width:0;flex:1;padding-top:4px}
 .d-txt h2{margin:0 0 6px;font-size:19px;font-weight:800;letter-spacing:-.03em;line-height:1.22}
 .d-meta{display:flex;flex-wrap:wrap;align-items:center;gap:5px;font-size:11.5px;color:var(--tx-dim);font-weight:650}
