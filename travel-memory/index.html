@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101b26">
+<meta name="description" content="여행 사진·동영상을 보관하고, 장소 메뉴와 '2025년 여름' 같은 대략적인 시기 검색으로 추억을 바로 꺼내 보는 앱.">
+<title>트립볼트 · 여행 추억 보관함</title>
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./icons/icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="트립볼트">
+<link rel="stylesheet" href="./css/app.css">
+</head>
+<body>
+<div class="app">
+
+  <header class="topbar">
+    <div class="topbar-main">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="26" height="26"><path d="M16 3.5a12.5 12.5 0 1 0 0 25 12.5 12.5 0 0 0 0-25Zm0 2.2c1.1 0 2.6 2.6 3.2 6.6h-6.4c.6-4 2.1-6.6 3.2-6.6ZM8.3 12.3h3.2a29 29 0 0 0 0 7.4H8.3a10.5 10.5 0 0 1 0-7.4Zm4.5 0h6.4a29 29 0 0 1 0 7.4h-6.4a29 29 0 0 1 0-7.4Zm8.9 0h3.2a10.5 10.5 0 0 1 0 7.4h-3.2a29 29 0 0 0 0-7.4ZM16 25.8c-1.1 0-2.6-2.6-3.2-6.6h6.4c-.6 4-2.1 6.6-3.2 6.6Z" fill="currentColor"/></svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">트립볼트</span>
+          <span class="brand-sub">여행 추억 보관함</span>
+        </span>
+      </div>
+      <div class="topbar-actions">
+        <button type="button" id="modeBadge" class="mode-badge" title="저장 위치 상태">
+          <span class="dot"></span><span id="modeBadgeText">로컬 체험 모드</span>
+        </button>
+        <button type="button" id="settingsBtn" class="icon-btn" aria-label="설정">⚙️</button>
+      </div>
+    </div>
+
+    <div class="search-wrap">
+      <span class="search-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="18" height="18"><path d="M10.5 3a7.5 7.5 0 1 1-4.6 13.4l-3.2 3.2-1.4-1.4 3.2-3.2A7.5 7.5 0 0 1 10.5 3Zm0 2a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11Z" fill="currentColor"/></svg>
+      </span>
+      <input id="searchInput" class="search-input" type="search" inputmode="search" enterkeyhint="search"
+             placeholder='언제, 어디였더라… "2025년 여름" "작년 가을" "도쿄"'
+             aria-label="추억 검색" autocomplete="off">
+      <button type="button" id="searchClear" class="clear-btn" aria-label="검색어 지우기" hidden>✕</button>
+    </div>
+
+    <div class="quick-row" id="quickRow" aria-label="빠른 검색">
+      <button type="button" class="quick" data-query="2025년 여름">2025년 여름</button>
+      <button type="button" class="quick" data-query="2024년 가을">2024년 가을</button>
+      <button type="button" class="quick" data-query="2025년 봄">2025년 봄</button>
+      <button type="button" class="quick" data-query="2024년 겨울">2024년 겨울</button>
+      <button type="button" class="quick" data-query="작년 여름">작년 여름</button>
+      <button type="button" class="quick" data-query="2024년 10월">2024년 10월</button>
+    </div>
+  </header>
+
+  <div class="body">
+    <nav class="place-nav" aria-label="여행 장소">
+      <div class="place-nav-head">
+        <span>여행 장소</span>
+        <button type="button" id="addPlaceBtn" class="add-place" title="장소 추가">+ 추가</button>
+      </div>
+      <div id="placeList" class="place-list" role="list"></div>
+    </nav>
+
+    <main class="content">
+      <div class="result-bar">
+        <div class="result-main">
+          <h2 id="resultTitle">모든 추억</h2>
+          <p id="resultSub" class="result-sub"></p>
+        </div>
+        <button type="button" id="uploadBtn" class="btn btn-primary">
+          <span aria-hidden="true">＋</span> 사진·동영상 올리기
+        </button>
+      </div>
+
+      <div id="chips" class="chips" hidden></div>
+      <div id="gridArea" class="grid-area" aria-live="polite">
+        <div class="loading"><span class="spinner"></span>추억을 불러오는 중…</div>
+      </div>
+
+      <div id="empty" class="empty" hidden>
+        <div class="empty-emoji" aria-hidden="true">🧳</div>
+        <h3 id="emptyTitle">아직 이 조건의 추억이 없어요</h3>
+        <p id="emptyText">다른 시기나 장소로 찾아보거나, 사진을 올려 추억을 채워 보세요.</p>
+        <div class="empty-actions">
+          <button type="button" class="btn btn-ghost" id="emptyReset">검색 초기화</button>
+          <button type="button" class="btn btn-primary" id="emptyUpload">사진 올리기</button>
+        </div>
+      </div>
+
+      <footer class="foot">
+        <p>사진과 메모는 이 기기의 <strong>IndexedDB</strong> 에만 저장됩니다. 서버로 보내지 않습니다.</p>
+        <p class="foot-dim">트립볼트 MVP · PWA · 로컬 체험 모드</p>
+      </footer>
+    </main>
+  </div>
+
+  <button type="button" id="fabUpload" class="fab" aria-label="사진·동영상 올리기">＋</button>
+</div>
+
+<!-- ── 업로드 모달 ─────────────────────────────────────── -->
+<div class="modal" id="uploadModal" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="uploadTitle">
+    <div class="sheet-head">
+      <h3 id="uploadTitle">추억 올리기</h3>
+      <button type="button" class="icon-btn" data-close="uploadModal" aria-label="닫기">✕</button>
+    </div>
+    <div class="sheet-body">
+      <div class="file-summary" id="fileSummary"></div>
+
+      <label class="field-label" for="uploadPlaceInput">여행 장소</label>
+      <p class="field-hint" id="placeHint">사진의 GPS·촬영일을 보고 장소를 추천해 드려요. 직접 골라도 됩니다.</p>
+      <div class="place-picker" id="uploadPlacePicker"></div>
+      <div class="inline-input">
+        <input type="text" id="uploadPlaceInput" placeholder="새 장소 이름 (예: 오사카)" maxlength="20" autocomplete="off">
+      </div>
+
+      <label class="field-label" for="uploadMemo">메모 (선택)</label>
+      <textarea id="uploadMemo" rows="2" maxlength="200" placeholder="이 날의 기억을 한 줄로 남겨 보세요"></textarea>
+
+      <div class="progress" id="uploadProgress" hidden><div class="progress-bar" id="uploadProgressBar"></div><span id="uploadProgressText"></span></div>
+    </div>
+    <div class="sheet-foot">
+      <button type="button" class="btn btn-ghost" data-close="uploadModal">취소</button>
+      <button type="button" class="btn btn-primary" id="uploadConfirm">올리기</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── 장소 추가 모달 ───────────────────────────────────── -->
+<div class="modal" id="placeModal" hidden>
+  <div class="sheet sheet-small" role="dialog" aria-modal="true" aria-labelledby="placeTitle">
+    <div class="sheet-head">
+      <h3 id="placeTitle">여행 장소 추가</h3>
+      <button type="button" class="icon-btn" data-close="placeModal" aria-label="닫기">✕</button>
+    </div>
+    <div class="sheet-body">
+      <p class="field-hint">장소 이름을 넣으면 위쪽 메뉴에 새 탭이 생깁니다.</p>
+      <input type="text" id="newPlaceInput" placeholder="예: 오사카, 파리, 양양" maxlength="20" autocomplete="off">
+      <div class="emoji-row" id="emojiRow" aria-label="아이콘 고르기"></div>
+    </div>
+    <div class="sheet-foot">
+      <button type="button" class="btn btn-ghost" data-close="placeModal">취소</button>
+      <button type="button" class="btn btn-primary" id="placeConfirm">추가</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── 사진 상세(라이트박스) ─────────────────────────────── -->
+<div class="lightbox" id="lightbox" hidden>
+  <div class="lb-backdrop" data-close="lightbox"></div>
+  <div class="lb-panel" role="dialog" aria-modal="true" aria-label="추억 상세">
+    <div class="lb-head">
+      <div class="lb-head-text">
+        <span id="lbPlace" class="lb-place"></span>
+        <span id="lbDate" class="lb-date"></span>
+      </div>
+      <div class="lb-head-actions">
+        <button type="button" class="icon-btn" id="lbPrev" aria-label="이전">‹</button>
+        <button type="button" class="icon-btn" id="lbNext" aria-label="다음">›</button>
+        <button type="button" class="icon-btn" data-close="lightbox" aria-label="닫기">✕</button>
+      </div>
+    </div>
+    <div class="lb-stage" id="lbStage"></div>
+    <div class="lb-info">
+      <div class="lb-row">
+        <label for="lbDateInput">촬영일</label>
+        <input type="date" id="lbDateInput">
+      </div>
+      <div class="lb-row">
+        <label for="lbPlaceSelect">장소</label>
+        <select id="lbPlaceSelect"></select>
+      </div>
+      <div class="lb-row">
+        <label for="lbMemo">메모</label>
+        <textarea id="lbMemo" rows="2" maxlength="200" placeholder="이 날의 기억"></textarea>
+      </div>
+      <p class="lb-meta" id="lbMeta"></p>
+      <div class="lb-foot">
+        <span class="lb-drive" id="lbDrive"></span>
+        <button type="button" class="btn btn-danger-ghost" id="lbDelete">삭제</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── 설정 ───────────────────────────────────────────── -->
+<div class="modal" id="settingsModal" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="sheet-head">
+      <h3 id="settingsTitle">설정</h3>
+      <button type="button" class="icon-btn" data-close="settingsModal" aria-label="닫기">✕</button>
+    </div>
+    <div class="sheet-body">
+
+      <section class="setting-block">
+        <h4>저장 상태</h4>
+        <div class="mode-card" id="modeCard">
+          <span class="dot"></span>
+          <div>
+            <strong id="modeCardTitle">로컬 체험 모드</strong>
+            <p id="modeCardText">사진·동영상과 메모는 이 기기의 IndexedDB 에만 저장됩니다. 설치한 브라우저를 지우면 함께 사라지니, 구글 드라이브 백업을 켜 두면 안전합니다.</p>
+          </div>
+        </div>
+        <p class="storage-line" id="storageLine"></p>
+      </section>
+
+      <section class="setting-block">
+        <h4>Google Drive 백업 <span class="tag">준비됨</span></h4>
+        <p class="setting-desc">
+          구글 클라우드에서 <strong>OAuth 클라이언트 ID</strong>(웹 애플리케이션)를 만들고 아래에 넣으면,
+          <code>drive.file</code> 스코프로 <strong>이 앱이 만든 TripVault 폴더에만</strong> 접근해 사진을 백업합니다.
+          다른 드라이브 파일은 보지도 못합니다.
+        </p>
+        <ol class="steps">
+          <li>console.cloud.google.com → API 및 서비스 → 사용자 인증 정보 → OAuth 클라이언트 ID(웹) 생성</li>
+          <li>승인된 JavaScript 출처에 <code id="originCode">이 사이트 주소</code> 추가</li>
+          <li>드라이브 API 사용 설정, 클라이언트 ID 를 아래에 붙여넣기</li>
+        </ol>
+        <div class="inline-input">
+          <input type="text" id="clientIdInput" placeholder="1234567890-abc.apps.googleusercontent.com" autocomplete="off" spellcheck="false">
+          <button type="button" class="btn btn-ghost" id="clientIdSave">저장</button>
+        </div>
+        <div class="drive-actions">
+          <button type="button" class="btn btn-primary" id="driveConnect">드라이브 연결</button>
+          <button type="button" class="btn btn-ghost" id="driveSync" disabled>지금 백업</button>
+          <button type="button" class="btn btn-ghost" id="driveOff" disabled>연결 해제</button>
+        </div>
+        <p class="setting-status" id="driveStatus">Client ID 를 넣기 전에는 로컬 체험 모드로 동작합니다.</p>
+      </section>
+
+      <section class="setting-block">
+        <h4>샘플 추억</h4>
+        <label class="switch-row">
+          <input type="checkbox" id="hideSamples">
+          <span>샘플 사진 숨기기 (내 사진만 보기)</span>
+        </label>
+        <div class="drive-actions">
+          <button type="button" class="btn btn-ghost" id="resetSamples">샘플 되돌리기</button>
+          <button type="button" class="btn btn-danger-ghost" id="wipeAll">내 사진까지 모두 지우기</button>
+        </div>
+      </section>
+
+      <section class="setting-block">
+        <h4>앱 정보</h4>
+        <p class="setting-desc">트립볼트 MVP · 순수 HTML/CSS/JS · PWA · 데이터는 기기 안(IndexedDB)에만.</p>
+      </section>
+    </div>
+    <div class="sheet-foot">
+      <button type="button" class="btn btn-primary" data-close="settingsModal">닫기</button>
+    </div>
+  </div>
+</div>
+
+<input type="file" id="fileInput" accept="image/*,video/*" multiple hidden>
+<div class="drop-overlay" id="dropOverlay" hidden><div class="drop-inner">여기에 놓으면 사진·동영상이 담깁니다</div></div>
+<div class="toast" id="toast" hidden></div>
+
+<script src="./js/exif.js"></script>
+<script src="./js/db.js"></script>
+<script src="./js/datesearch.js"></script>
+<script src="./js/samples.js"></script>
+<script src="./js/drive.js"></script>
+<script src="./js/app.js"></script>
+</body>
+</html>
