@@ -484,9 +484,17 @@ textarea { resize: vertical; line-height: 1.5; }
   #resultTitle { font-size: 24px; }
   .modal { align-items: center; }
   .sheet { border-radius: 20px; max-height: 86dvh; }
-  .lightbox .lb-panel { margin: 24px auto; border-radius: 20px; max-height: calc(100dvh - 48px); }
-  .lb-panel { flex-direction: row; flex-wrap: wrap; }
-  .lb-head { flex: 0 0 100%; }
-  .lb-stage { flex: 1 1 58%; }
-  .lb-info { flex: 1 1 42%; border-top: 0; border-left: 1px solid rgba(255,255,255,.08); max-height: none; padding-top: 16px; }
+  .lightbox .lb-panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(300px, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+    height: calc(100dvh - 48px);
+    max-height: calc(100dvh - 48px);
+    margin: 24px auto;
+    border-radius: 20px;
+    overflow: hidden;
+  }
+  .lb-head { grid-column: 1 / -1; }
+  .lb-stage { min-height: 0; height: 100%; }
+  .lb-info { border-top: 0; border-left: 1px solid rgba(255,255,255,.08); max-height: none; overflow-y: auto; padding-top: 16px; }
 }

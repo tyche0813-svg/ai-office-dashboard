@@ -7,10 +7,10 @@
   var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
 
   var DEFAULT_TRIPS = [
-    { id: 'trip-jeju', name: '제주도', emoji: '🍊', color: '#f08a3c' },
-    { id: 'trip-tokyo', name: '도쿄', emoji: '🗼', color: '#6b7bd6' },
-    { id: 'trip-gangneung', name: '강릉', emoji: '🌊', color: '#3f8fa8' },
-    { id: 'trip-busan', name: '부산', emoji: '🎡', color: '#e2603c' }
+    { id: 'trip-jeju', name: '제주도', emoji: '🍊', color: '#f08a3c', order: 1 },
+    { id: 'trip-tokyo', name: '도쿄', emoji: '🗼', color: '#6b7bd6', order: 2 },
+    { id: 'trip-gangneung', name: '강릉', emoji: '🌊', color: '#3f8fa8', order: 3 },
+    { id: 'trip-busan', name: '부산', emoji: '🎡', color: '#e2603c', order: 4 }
   ];
   var EMOJIS = ['📍', '🍊', '🗼', '🌊', '⛰️', '🏙️', '🚞', '🌴', '🎡', '🏝️', '🗻', '🌸', '🍜', '🏰'];
 
@@ -68,6 +68,13 @@
     if (isNaN(d.getTime())) return '날짜 없음';
     return d.getFullYear() + '년 ' + (d.getMonth() + 1) + '월';
   }
+  /* <input type="date"> 에 넣을 지역 날짜 (UTC 로 바꾸면 하루씩 밀린다) */
+  function localDateValue(iso) {
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return '';
+    return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+  }
+  function ymKey(d) { return d.getFullYear() + pad(d.getMonth() + 1); }
   function bytes(n) {
     if (!n) return '0 B';
     var u = ['B', 'KB', 'MB', 'GB'];
@@ -196,6 +203,31 @@
     return kind === 'video' ? videoThumb(file) : imageThumb(file);
   }
 
+  /* 장소 메뉴 순서: 기본 장소(제주도·도쿄·강릉·부산) → 사용자가 추가한 순서대로 */
+  function normalizeTripOrder(trips) {
+    var fixed = {};
+    DEFAULT_TRIPS.forEach(function (t, i) { fixed[t.name] = i + 1; });
+    var needsSave = false;
+    var next = 100;
+    var sorted = trips.slice().sort(function (a, b) {
+      var ao = typeof a.order === 'number' ? a.order : 999;
+      var bo = typeof b.order === 'number' ? b.order : 999;
+      if (ao !== bo) return ao - bo;
+      return String(a.createdAt || '').localeCompare(String(b.createdAt || ''));
+    });
+    sorted.forEach(function (t) {
+      if (typeof t.order !== 'number') {
+        t.order = fixed[t.name] || next++;
+        needsSave = true;
+      }
+    });
+    if (needsSave) {
+      TripDB.putMany('trips', sorted);
+      sorted.sort(function (a, b) { return a.order - b.order; });
+    }
+    return sorted;
+  }
+
   /* ── 장소 ─────────────────────────────────── */
   function createTrip(name, emoji) {
     name = (name || '').trim();
@@ -207,6 +239,7 @@
       name: name,
       emoji: emoji || '📍',
       color: '#1f6f6b',
+      order: state.trips.reduce(function (m, t) { return Math.max(m, t.order || 0); }, 4) + 1,
       createdAt: new Date().toISOString()
     };
     return TripDB.put('trips', trip).then(function () {
@@ -264,7 +297,7 @@
       var t = tripById(state.trip);
       title = (t ? t.name : '') + ' 추억';
     }
-    if (list.length === 0 && state.query) title = '검색 결과';
+    if (list.length === 0 && state.query && state.trip === 'all') title = '검색 결과';
 
     $('#resultTitle').textContent = title;
 
@@ -275,8 +308,12 @@
       if (dates.length) {
         var min = new Date(Math.min.apply(null, dates));
         var max = new Date(Math.max.apply(null, dates));
-        sub += ' · ' + min.getFullYear() + '.' + pad(min.getMonth() + 1) + ' ~ ' +
-          max.getFullYear() + '.' + pad(max.getMonth() + 1);
+        if (ymKey(min) === ymKey(max)) {
+          sub += ' · ' + min.getFullYear() + '.' + pad(min.getMonth() + 1);
+        } else {
+          sub += ' · ' + min.getFullYear() + '.' + pad(min.getMonth() + 1) + ' ~ ' +
+            max.getFullYear() + '.' + pad(max.getMonth() + 1);
+        }
       }
     }
     $('#resultSub').textContent = sub;
@@ -305,7 +342,7 @@
       $('#emptyTitle').textContent = state.query || state.trip !== 'all'
         ? '아직 이 조건의 추억이 없어요' : '아직 추억이 없어요';
       $('#emptyText').textContent = state.query
-        ? '"' + state.query + '" 로는 찾지 못했어요. 다른 시기로 찾아보거나 ' + state.query + ' 의 사진을 올려 보세요.'
+        ? '‘' + state.query + '’로는 찾지 못했어요. 다른 시기로 찾아보거나, 이 시기 사진을 올려 보세요.'
         : '여행 사진을 올리면 이곳에 쌓입니다.';
       return;
     }
@@ -449,7 +486,7 @@
 
     $('#lbPlace').textContent = (tripById(item.tripId) || {}).emoji + ' ' + tripName(item.tripId);
     $('#lbDate').textContent = fmtDate(item.takenAt) + ' · ' + (state.lbIndex + 1) + '/' + state.lbList.length;
-    $('#lbDateInput').value = (item.takenAt || '').slice(0, 10);
+    $('#lbDateInput').value = localDateValue(item.takenAt);
     var sel = $('#lbPlaceSelect');
     sel.innerHTML = state.trips.map(function (t) {
       return '<option value="' + esc(t.id) + '"' + (t.id === item.tripId ? ' selected' : '') + '>' + esc(t.emoji + ' ' + t.name) + '</option>';
@@ -469,6 +506,18 @@
     // 이전 URL 정리
     if (showLightboxItem._url) URL.revokeObjectURL(showLightboxItem._url);
     showLightboxItem._url = url;
+  }
+
+  function syncLightboxIndex(id) {
+    var idx = -1;
+    for (var i = 0; i < state.lbList.length; i++) {
+      if (state.lbList[i].id === id) { idx = i; break; }
+    }
+    if (idx === -1) { closeLightbox(); return false; }
+    state.lbIndex = idx;
+    $('#lbPrev').disabled = state.lbIndex === 0;
+    $('#lbNext').disabled = state.lbIndex >= state.lbList.length - 1;
+    return true;
   }
 
   function closeLightbox() {
@@ -831,17 +880,19 @@
       if (!item) return;
       var iso = new Date(v + 'T12:00:00').toISOString();
       await patchItem(item.id, { takenAt: iso });
-      $('#lbDate').textContent = fmtDate(iso) + ' · ' + (state.lbIndex + 1) + '/' + state.lbList.length;
       renderResults();
+      syncLightboxIndex(item.id);
+      $('#lbDate').textContent = fmtDate(iso) + ' · ' + (state.lbIndex + 1) + '/' + state.lbList.length;
       toast('촬영일을 바꿨어요');
     });
     $('#lbPlaceSelect').addEventListener('change', async function () {
       var item = state.lbList[state.lbIndex];
       if (!item) return;
       await patchItem(item.id, { tripId: this.value });
-      $('#lbPlace').textContent = (tripById(this.value) || {}).emoji + ' ' + tripName(this.value);
       renderPlaces();
       renderResults();
+      syncLightboxIndex(item.id);
+      $('#lbPlace').textContent = (tripById(item.tripId) || {}).emoji + ' ' + tripName(item.tripId);
       toast('장소를 바꿨어요');
     });
     $('#lbMemo').addEventListener('input', function () {
@@ -975,7 +1026,7 @@
       trips = DEFAULT_TRIPS.map(function (t) { return Object.assign({}, t, { createdAt: new Date().toISOString() }); });
       await TripDB.putMany('trips', trips);
     }
-    state.trips = trips;
+    state.trips = normalizeTripOrder(trips);
 
     var saved = await TripDB.getMeta('settings', null);
     if (saved) state.settings = Object.assign({}, state.settings, saved);
