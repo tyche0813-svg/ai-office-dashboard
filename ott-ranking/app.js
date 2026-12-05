@@ -440,11 +440,7 @@
 
   /* ── 시작 ── */
   function hydrateState() {
-    const savedPlats = read(LS.plats, null);
-    state.plats = (Array.isArray(savedPlats) && savedPlats.length)
-      ? new Set(savedPlats.filter(p => PLAT_ORDER.includes(p)))
-      : new Set(PLAT_ORDER);
-    if (!state.plats.size) state.plats = new Set(PLAT_ORDER);
+    state.plats = new Set(PLAT_ORDER);
     const savedCat = read(LS.cat, '전체');
     state.cat = CATS.includes(savedCat) ? savedCat : '전체';
     state.wish = new Set((read(LS.wish, []) || []).filter(x => typeof x === 'string'));
