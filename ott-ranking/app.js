@@ -224,7 +224,7 @@
     let html = `<button class="chip all" type="button" data-all="1" aria-pressed="${allOn}">
       <span class="pip" style="background:linear-gradient(135deg,#ff5470,#ffb457)"></span>전체 보기</button>`;
     html += PLAT_ORDER.map(pid => {
-      const on = state.plats.has(pid);
+      const on = !allOn && state.plats.has(pid);
       return `<button class="chip" type="button" data-plat="${pid}" aria-pressed="${on}">
         <span class="pip" style="background:${OTT[pid].color}"></span>${OTT[pid].name}</button>`;
     }).join('');
@@ -375,8 +375,8 @@
       state.plats = new Set(PLAT_ORDER);
     } else if (chip) {
       const pid = chip.dataset.plat;
-      if (state.plats.has(pid)) state.plats.delete(pid); else state.plats.add(pid);
-      if (state.plats.size === 0) state.plats = new Set(PLAT_ORDER); // 전부 끄면 전체로 복귀
+      const onlyThis = state.plats.size === 1 && state.plats.has(pid);
+      state.plats = onlyThis ? new Set(PLAT_ORDER) : new Set([pid]);
     } else return;
     saveState(); renderChips(); render();
   });
